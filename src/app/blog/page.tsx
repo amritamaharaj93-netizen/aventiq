@@ -170,17 +170,8 @@ export default function BlogPage() {
                     {post.desc}
                   </p>
                   
-                  <div className="flex justify-between items-center text-sm text-slate-500 pt-6 border-t border-slate-100 mt-auto font-medium">
-                    <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-full bg-[#F3F8FF] text-[#0067D9] flex items-center justify-center font-bold text-[10px]">
-                        {(post.author || "A").charAt(0)}
-                      </div>
-                      <span>{post.author || "Aventiq"}</span>
-                    </div>
-                    <span className="text-[#0067D9] font-bold">{post.readTime || "5 min read"}</span>
                   </div>
-                </div>
-              </motion.article>
+                </motion.article>
             </Link>
           ))}
         </div>

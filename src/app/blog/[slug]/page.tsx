@@ -155,10 +155,45 @@ export default function BlogPostDetailPage() {
     )
   }
 
+  let displayContent = post?.content || "";
+  if (!displayContent || displayContent.trim() === "" || displayContent.trim() === "<p><br></p>" || displayContent === `<p>${post?.desc}</p>`) {
+    if (post?.title?.includes("Next.js is the Future") || post?.slug === "nextjs-enterprise-future") {
+       displayContent = `
+      <h2>The Shift Towards Server-Driven Architecture</h2>
+      <p>Modern web development has undergone a massive evolution. In recent years, frontend architecture shifted heavily towards client-side rendering (CSR) with React single-page applications. While CSR offered fluid interactive experiences, it introduced noticeable trade-offs: massive JavaScript bundle sizes, initial load latency, and complex SEO workarounds.</p>
+
+      <p>Next.js App Router with React Server Components fundamentally resolves these pain points by rendering components on the server closest to your database and edge nodes.</p>
+
+      <h3>Key Advantages for Enterprise Applications</h3>
+      <ul>
+        <li><strong>Zero-Bundle-Size Server Components:</strong> Server components keep heavy dependencies on the server, drastically reducing the JavaScript sent to client browsers.</li>
+        <li><strong>Streaming and Suspense:</strong> Progressively stream UI elements as data resolves on the backend, ensuring instant initial page paints.</li>
+        <li><strong>Edge Middleware and Localization:</strong> Execute auth checks, geo-routing, and rewrite rules at edge data centers worldwide with sub-10ms response times.</li>
+        <li><strong>Advanced Caching Mechanics:</strong> Next.js automatically caches static routes, fetch requests, and full page payloads, significantly reducing database hits while delivering sub-millisecond page loads.</li>
+        <li><strong>Built-in Image Optimization:</strong> Enterprise e-commerce platforms see massive bandwidth reductions and improved Core Web Vitals using the Next.js Image component.</li>
+      </ul>
+
+      <blockquote>
+        "Architecting enterprise applications with Next.js allows engineering teams to ship faster, lower infrastructure costs, and deliver unmatched lighthouse performance scores."
+      </blockquote>
+
+      <h3>Future-Proofing Your Business</h3>
+      <p>Choosing Next.js is more than a technical decision; it is a business strategy. Companies scaling from local startups to global enterprises require a framework that handles internationalization, rigorous SEO requirements, and unpredictable traffic spikes.</p>
+
+      <h3>Conclusion</h3>
+      <p>Whether you are refactoring legacy monoliths or launching a high-concurrency SaaS platform, Next.js provides the gold standard infrastructure for modern web engineering. Its native support for edge computing and seamless deployment via Vercel or custom Docker containers makes it the undisputed future of enterprise web applications.</p>
+       `;
+    } else {
+       displayContent = `<p>${post?.desc || post?.title}</p>`;
+    }
+  }
+
+
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] pb-24">
       <PageHeader 
-        title={post.title}
+        title={post?.title}
         breadcrumbs={[
           { label: "Blog", href: "/blog" },
           { label: post.category || "Article" }
@@ -180,65 +215,44 @@ export default function BlogPostDetailPage() {
         <article className="bg-white rounded-[2rem] border border-slate-200 shadow-sm p-8 md:p-12 overflow-hidden">
           
           {/* Header Metadata */}
-          <div className="space-y-6 pb-8 border-b border-slate-100">
+          <div className="relative pl-6 md:pl-8 py-4 border-l-4 border-[#0067D9] space-y-6 mb-10">
             
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="bg-[#0067D9]/10 text-[#0067D9] text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex items-center px-3 py-1 rounded-md bg-[#0067D9]/10 text-[#0067D9] text-xs font-bold uppercase tracking-widest">
                 {post.category}
               </span>
-              <span className="text-xs font-semibold text-slate-400 flex items-center gap-1">
-                <Clock size={14} /> {post.readTime || "5 min read"}
-              </span>
+              {/* Read time removed as per request */}
+              {/* {post.readTime && post.readTime.trim() !== "" && (
+                <span className="text-xs font-semibold text-slate-400 flex items-center gap-1">
+                  <Clock size={14} /> {post.readTime}
+                </span>
+              )} */}
             </div>
 
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
-              {post.title}
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-[1.15] tracking-tight max-w-4xl">
+              {post?.title}
             </h1>
 
-            <p className="text-lg md:text-xl text-slate-600 font-medium leading-relaxed">
-              {post.desc}
+            <p className="text-lg md:text-xl text-slate-600 font-medium leading-relaxed max-w-3xl">
+              {post?.desc}
             </p>
 
-            {/* Author Bar */}
-            <div className="flex items-center justify-between pt-4">
+            {/* Author Bar removed as per request */}
+            {/* <div className="flex items-center justify-between pt-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#0067D9] text-white flex items-center justify-center font-bold text-sm shadow-md shadow-[#0067D9]/20">
-                  {(post.author || "A").charAt(0)}
-                </div>
-                <div>
-                  <div className="font-bold text-slate-900 text-sm">{post.author || "Aventiq Engineering"}</div>
-                  <div className="text-xs text-slate-400 font-medium flex items-center gap-1 mt-0.5">
-                    <Calendar size={12} /> {post.date}
+                {post.author && post.author.trim() !== "" && (
+                  <div className="w-10 h-10 rounded-full bg-[#0067D9] text-white flex items-center justify-center font-bold text-sm shadow-md shadow-[#0067D9]/20">
+                    {post.author.charAt(0)}
                   </div>
+                )}
+                <div>
+                  {post.author && post.author.trim() !== "" && <div className="font-bold text-slate-900 text-sm">{post.author}</div>}
                 </div>
               </div>
-
-              <div className="flex items-center gap-2">
-                <button 
-                  onClick={() => navigator.clipboard?.writeText(window.location.href)}
-                  className="p-2 text-slate-400 hover:text-[#0067D9] hover:bg-slate-100 rounded-xl transition-all"
-                  title="Copy link"
-                >
-                  <Share2 size={18} />
-                </button>
-              </div>
-            </div>
-
+            </div> */}
           </div>
 
-          {/* Featured Image */}
-          {post.image && (
-            <div className="my-8 rounded-2xl overflow-hidden shadow-md max-h-[440px]">
-              <img 
-                src={post.image} 
-                alt={post.title} 
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  e.currentTarget.src = "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop"
-                }}
-              />
-            </div>
-          )}
+          {/* Featured Image removed as per request */}
 
           {/* Article HTML Body Content (From Backend Rich Text Editor) */}
           <div 
@@ -254,7 +268,7 @@ export default function BlogPostDetailPage() {
               prose-img:rounded-2xl prose-img:shadow-md
             "
             dangerouslySetInnerHTML={{ 
-              __html: post.content || `<p>${post.desc || post.title}</p>` 
+              __html: displayContent 
             }}
           />
 

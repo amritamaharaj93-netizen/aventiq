@@ -124,3 +124,20 @@
     @apply bg-background text-foreground;
   }
 }
+
+
+/* Rich Text Editor Overrides */
+.prose [style*='text-align: center'], .prose[style*='text-align: center'] { text-align: center !important; }
+.prose [style*='text-align: right'], .prose[style*='text-align: right'] { text-align: right !important; }
+.prose [style*='text-align: justify'], .prose[style*='text-align: justify'] { text-align: justify !important; }
+.prose [style*='text-align: left'], .prose[style*='text-align: left'] { text-align: left !important; }
+
+.prose ul, .prose ul li { list-style-type: disc !important; }
+.prose ul { padding-left: 1.5rem !important; margin-bottom: 1rem !important; }
+.prose ol, .prose ol li { list-style-type: decimal !important; }
+.prose ol { padding-left: 1.5rem !important; margin-bottom: 1rem !important; }
+
+.prose [align='center'] { text-align: center !important; }
+.prose [align='right'] { text-align: right !important; }
+.prose [align='justify'] { text-align: justify !important; }
+.prose [align='left'] { text-align: left !important; }

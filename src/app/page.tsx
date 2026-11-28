@@ -223,48 +223,48 @@ const DEFAULT_FAQ = [
 export default function Home() {
   const DEFAULT_HERO = [
     {
-      badge: "Innovative Packaging Solutions",
-      headline: "We manufacture premium",
-      headlineHighlight: "packaging solutions",
-      description: "Apex Packaging Solutions is a world-class manufacturer specializing in sustainable corrugated boxes, flexible packaging, and custom rigid containers for global brands.",
+      badge: "Next-Gen Web Solutions",
+      headline: "We build premium tech",
+      headlineHighlight: "digital experiences",
+      description: "Aventiq Web Solution is a world-class agency specializing in modern website development, high-performance web applications, and intuitive UI/UX design.",
       cta: "Start a Project",
       ctaLink: "/contact",
       accent: "#0067D9",
       accentEnd: "#00C6F7",
+      image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=1200",
+    },
+    {
+      badge: "Digital Growth",
+      headline: "Strategies that scale your",
+      headlineHighlight: "online presence",
+      description: "We craft data-driven SEO strategies, conversion-optimized websites, and digital marketing campaigns that amplify your brand and drive measurable growth.",
+      cta: "Explore Services",
+      ctaLink: "/services",
+      accent: "#10B981",
+      accentEnd: "#34D399",
       image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200",
     },
     {
-      badge: "Sustainable Materials",
-      headline: "Eco-friendly packaging that",
-      headlineHighlight: "protects our planet",
-      description: "We craft 100% recyclable and biodegradable packaging solutions that reduce carbon footprint while ensuring maximum product protection and shelf appeal.",
-      cta: "Build Your App",
-      ctaLink: "/contact",
-      accent: "#10B981",
-      accentEnd: "#34D399",
-      image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=1200",
-    },
-    {
-      badge: "Industrial Strength",
-      headline: "Heavy-duty packaging built",
-      headlineHighlight: "for safe transit",
-      description: "Our industrial packaging solutions ensure maximum protection, stackability, and compliance with international shipping standards.",
-      cta: "Explore DevOps",
+      badge: "Advanced Web Apps",
+      headline: "Custom web applications",
+      headlineHighlight: "built to perform",
+      description: "We engineer complex, high-performance web applications tailored to your business needs, focusing on security, speed, and seamless functionality.",
+      cta: "Discover Solutions",
       ctaLink: "/services",
       accent: "#F59E0B",
       accentEnd: "#FCD34D",
-      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1200",
+      image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1200",
     },
     {
-      badge: "AI Integrations",
-      headline: "Automate intelligently with",
-      headlineHighlight: "machine learning",
-      description: "Leverage generative AI and custom machine learning models to streamline workflows and deliver next-generation insights.",
-      cta: "Learn More",
-      ctaLink: "/services",
+      badge: "Seamless Interfaces",
+      headline: "Web platforms that users",
+      headlineHighlight: "love to engage with",
+      description: "We engineer pixel-perfect e-commerce stores and web platforms with smooth interactions, robust security, and real-time data synchronization.",
+      cta: "Build Your Website",
+      ctaLink: "/contact",
       accent: "#8B5CF6",
       accentEnd: "#C4B5FD",
-      image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&q=80&w=1200",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200",
     }
   ]
 
@@ -315,18 +315,30 @@ export default function Home() {
       try {
         const parsed = JSON.parse(saved)
         if (parsed && typeof parsed === "object") {
+          
           if (Array.isArray(parsed.heroSlides) && parsed.heroSlides.length > 0) {
-            const mappedSlides = parsed.heroSlides.map((s: any) => ({
-              badge: s.badge || "Aventiq Live",
-              headline: s.headline || "We manufacture premium",
-              headlineHighlight: s.headlineHighlight || "packaging solutions",
+            let mappedSlides = parsed.heroSlides.map((s: any) => ({
+              badge: s.badge || "",
+              headline: s.headline || "",
+              headlineHighlight: s.headlineHighlight || "",
               description: s.description || "",
-              cta: s.ctaText || "Start a Project",
-              ctaLink: s.ctaLink || "/contact",
+              cta: s.ctaText || "Learn More",
+              ctaLink: s.ctaLink || "#",
               accent: s.accentColor || "#0067D9",
               accentEnd: s.accentEndColor || "#00C6F7",
-              image: s.imageUrl || "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200"
-            }));
+              image: s.imageUrl || ""
+            }))
+            
+            const isOldSlides = mappedSlides[0].headline === 'We build premium tech' && mappedSlides[0].description.includes('enterprise SaaS platforms');
+            if (isOldSlides) {
+              mappedSlides = DEFAULT_HERO;
+            }
+
+            if (mappedSlides.length > 2 && mappedSlides[2].headline === 'Scalable web systems built') {
+              mappedSlides[2] = DEFAULT_HERO[2];
+            }
+  
+;
             
             if (mappedSlides.length < 4) {
               mappedSlides.push(...DEFAULT_HERO.slice(mappedSlides.length));

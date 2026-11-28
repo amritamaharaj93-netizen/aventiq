@@ -224,51 +224,51 @@ const DEFAULT_HOME_SETTINGS: HomeSettingsContent = {
   heroSlides: [
     {
       id: "1",
-      badge: "Aventiq 2.0 is now live",
+      badge: "Next-Gen Web Solutions",
       headline: "We build premium tech",
       headlineHighlight: "digital experiences",
-      description: "Aventiq is a world-class software development agency specializing in enterprise SaaS platforms, high-performance mobile applications, and intelligent cloud architecture.",
+      description: "Aventiq Web Solution is a world-class agency specializing in modern website development, high-performance web applications, and intuitive UI/UX design.",
       ctaText: "Start a Project",
       ctaLink: "/contact",
       accentColor: "#0067D9",
       accentEndColor: "#00C6F7",
-      imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200"
+      imageUrl: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=1200"
     },
     {
       id: "2",
-      badge: "Mobile Excellence",
-      headline: "Native apps that users",
-      headlineHighlight: "love & engage with",
-      description: "We craft pixel-perfect iOS and Android applications with smooth animations, offline-first architecture, and real-time sync that deliver 4.8+ star experiences.",
-      ctaText: "Build Your App",
-      ctaLink: "/contact",
+      badge: "Digital Growth",
+      headline: "Strategies that scale your",
+      headlineHighlight: "online presence",
+      description: "We craft data-driven SEO strategies, conversion-optimized websites, and digital marketing campaigns that amplify your brand and drive measurable growth.",
+      ctaText: "Explore Services",
+      ctaLink: "/services",
       accentColor: "#10B981",
       accentEndColor: "#34D399",
-      imageUrl: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=1200"
+      imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200"
     },
     {
       id: "3",
-      badge: "Cloud Infrastructure",
-      headline: "Scalable systems built",
-      headlineHighlight: "for future growth",
-      description: "Our cloud-native architectures ensure maximum uptime, rapid scalability, and optimized operational costs for enterprise operations.",
-      ctaText: "Explore DevOps",
-      ctaLink: "/services",
-      accentColor: "#F59E0B",
-      accentEndColor: "#FCD34D",
-      imageUrl: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1200"
+      badge: 'Advanced Web Apps',
+      headline: 'Custom web applications',
+      headlineHighlight: 'built to perform',
+      description: 'We engineer complex, high-performance web applications tailored to your business needs, focusing on security, speed, and seamless functionality.',
+      ctaText: 'Discover Solutions',
+      ctaLink: '/services',
+      accentColor: '#F59E0B',
+      accentEndColor: '#FCD34D',
+      imageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1200'
     },
     {
       id: "4",
-      badge: "AI Integrations",
-      headline: "Automate intelligently with",
-      headlineHighlight: "machine learning",
-      description: "Leverage generative AI and custom machine learning models to streamline workflows and deliver next-generation insights.",
-      ctaText: "Learn More",
-      ctaLink: "/services",
+      badge: "Seamless Interfaces",
+      headline: "Web platforms that users",
+      headlineHighlight: "love to engage with",
+      description: "We engineer pixel-perfect e-commerce stores and web platforms with smooth interactions, robust security, and real-time data synchronization.",
+      ctaText: "Build Your Website",
+      ctaLink: "/contact",
       accentColor: "#8B5CF6",
       accentEndColor: "#C4B5FD",
-      imageUrl: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&q=80&w=1200"
+      imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200"
     }
   ],
 
@@ -525,6 +525,37 @@ const DEFAULT_HOME_SETTINGS: HomeSettingsContent = {
   seoPublisher: ""
 }
 
+const LinkedinIcon = ({ size = 24, ...props }: any) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+);
+const GithubIcon = ({ size = 24, ...props }: any) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+);
+const FacebookIcon = ({ size = 24, ...props }: any) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+);
+const YoutubeIcon = ({ size = 24, ...props }: any) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+);
+const InstagramIcon = ({ size = 24, ...props }: any) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+);
+const TwitterIcon = ({ size = 24, ...props }: any) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+);
+
+const getSocialIcon = (platform: string, url: string = '') => {
+    const p = (platform || '').toLowerCase();
+    const u = (url || '').toLowerCase();
+    if (p.includes('linkedin') || u.includes('linkedin.com')) return <LinkedinIcon size={14} className="text-slate-500" />
+    if (p.includes('github') || u.includes('github.com')) return <GithubIcon size={14} className="text-slate-500" />
+    if (p.includes('twitter') || u.includes('twitter.com') || u.includes('x.com')) return <TwitterIcon size={14} className="text-slate-500" />
+    if (p.includes('facebook') || u.includes('facebook.com')) return <FacebookIcon size={14} className="text-slate-500" />
+    if (p.includes('instagram') || u.includes('instagram.com')) return <InstagramIcon size={14} className="text-slate-500" />
+    if (p.includes('youtube') || u.includes('youtube.com')) return <YoutubeIcon size={14} className="text-slate-500" />
+    return <ImageIcon size={14} className="text-slate-300" />
+}
+
 export default function AdminHomeSettingsPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [isSavedSuccess, setIsSavedSuccess] = useState(false)
@@ -539,6 +570,19 @@ export default function AdminHomeSettingsPage() {
         if (parsed && typeof parsed === "object") {
           let loadedHeroSlides = Array.isArray(parsed.heroSlides) ? parsed.heroSlides : DEFAULT_HOME_SETTINGS.heroSlides;
           
+          
+          if (loadedHeroSlides.length > 0) {
+            const isOldSlides = loadedHeroSlides[0].headline === 'We build premium tech' && loadedHeroSlides[0].description.includes('enterprise SaaS platforms');
+            if (isOldSlides) {
+              loadedHeroSlides = DEFAULT_HOME_SETTINGS.heroSlides;
+            }
+          }
+
+            if (loadedHeroSlides.length > 2 && loadedHeroSlides[2].headline === 'Scalable web systems built') {
+              loadedHeroSlides[2] = DEFAULT_HOME_SETTINGS.heroSlides[2];
+            }
+  
+
           if (loadedHeroSlides.length < 4) {
             const existingIds = loadedHeroSlides.map((s: any) => s.id);
             const missing = DEFAULT_HOME_SETTINGS.heroSlides.filter(s => !existingIds.includes(s.id));
@@ -1166,8 +1210,8 @@ export default function AdminHomeSettingsPage() {
                           {slide.imageUrl ? (
                             <img src={slide.imageUrl} alt="Slide Image" className="w-full h-full object-cover" />
                           ) : (
-                            <ImageIcon size={14} className="text-slate-300" />
-                          )}
+                              <ImageIcon size={14} className="text-slate-300" />
+                            )}
                         </div>
                         <div className="flex flex-col flex-1 overflow-hidden">
                           <span className="text-[11px] font-bold text-[#020B1C] truncate">
@@ -1805,45 +1849,6 @@ export default function AdminHomeSettingsPage() {
             <div className="space-y-1"><label className="text-xs font-bold text-slate-500 uppercase">Description</label><textarea rows={2} value={formData.finalCtaSub} onChange={(e) => setFormData({...formData, finalCtaSub: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium" /></div>
           </div>
 
-        {/* SECTION 13: SEO SETTINGS */}
-          <div className="bg-white border border-slate-100 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-8 md:p-10 relative overflow-hidden space-y-6 animate-in fade-in">
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0067D9] to-[#00C6F7]"></div>
-            
-            <h2 className="text-lg font-bold text-[#020B1C] flex items-center gap-2 pb-2 border-b border-slate-100">
-              <Globe className="text-[#0067D9]" size={20} /> Page SEO Settings (Home)
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block">SEO Title</label>
-                <input 
-                  type="text" 
-                  value={formData.seoTitle || ""}
-                  onChange={(e) => setFormData({...formData, seoTitle: e.target.value})}
-                  className="w-full h-11 px-4 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-semibold text-[#020B1C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00C6F7]/50 focus:border-[#00C6F7]"
-                />
-              </div>
-              <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block">SEO Keywords</label>
-                <input 
-                  type="text" 
-                  value={formData.seoKeywords || ""}
-                  onChange={(e) => setFormData({...formData, seoKeywords: e.target.value})}
-                  className="w-full h-11 px-4 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-semibold text-[#020B1C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00C6F7]/50 focus:border-[#00C6F7]"
-                />
-              </div>
-              <div className="space-y-2 md:col-span-2">
-                <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block">SEO Description</label>
-                <textarea 
-                  rows={3}
-                  value={formData.seoDescription || ""}
-                  onChange={(e) => setFormData({...formData, seoDescription: e.target.value})}
-                  className="w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-semibold text-[#020B1C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00C6F7]/50 focus:border-[#00C6F7]"
-                />
-              </div>
-            </div>
-          </div>
-
         {/* SECTION 6: FOOTER SETTINGS */}
           <div className="bg-white border border-slate-100 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-8 relative overflow-hidden space-y-6 animate-in fade-in">
             <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0067D9] to-[#00C6F7]"></div>
@@ -1968,13 +1973,26 @@ export default function AdminHomeSettingsPage() {
                       <div className="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0 shadow-sm relative">
                         {isUploadingSocial === social.id ? (
                           <Loader2 className="w-4 h-4 text-[#0067D9] animate-spin" />
-                        ) : social.iconUrl ? (
-                          <img src={social.iconUrl} alt="Icon" className="w-full h-full object-contain p-1" />
-                        ) : (
-                          <ImageIcon size={14} className="text-slate-300" />
-                        )}
+                        ) : (() => {
+                          const p = (social.platform || '').toLowerCase();
+                          const u = (social.url || '').toLowerCase();
+                          const isKnown = p.includes('linkedin') || u.includes('linkedin.com') ||
+                                          p.includes('github') || u.includes('github.com') ||
+                                          p.includes('twitter') || u.includes('twitter.com') || u.includes('x.com') ||
+                                          p.includes('facebook') || u.includes('facebook.com') ||
+                                          p.includes('instagram') || u.includes('instagram.com') ||
+                                          p.includes('youtube') || u.includes('youtube.com');
+                          
+                          if (!isKnown && social.iconUrl) {
+                            return <img src={social.iconUrl} alt="Icon" className="w-full h-full object-contain p-1" />
+                          }
+                          if (social.iconUrl && !isKnown) {
+                            // redundant, but just to be safe
+                          }
+                          return getSocialIcon(social.platform, social.url);
+                        })()}
                       </div>
-                      <div className="flex-1 relative">
+                      <div className="flex-1 flex gap-2 relative">
                         <input 
                           type="file" 
                           id={`social-upload-${social.id}`}
@@ -1986,11 +2004,21 @@ export default function AdminHomeSettingsPage() {
                         />
                         <label 
                           htmlFor={`social-upload-${social.id}`}
-                          className="w-full flex items-center justify-center gap-2 h-9 px-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer text-xs font-bold text-slate-700 transition-colors"
+                          className="flex-1 flex items-center justify-center gap-2 h-9 px-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer text-xs font-bold text-slate-700 transition-colors"
                         >
                           <ImageIcon size={14} /> 
-                          {isUploadingSocial === social.id ? 'Uploading...' : 'Upload Custom Icon'}
+                          {isUploadingSocial === social.id ? 'Uploading...' : 'Upload Icon'}
                         </label>
+                        {social.iconUrl && (
+                          <button 
+                            type="button"
+                            onClick={() => updateSocialLink(social.id, "iconUrl", "")}
+                            className="h-9 px-3 flex items-center justify-center rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 transition-colors"
+                            title="Remove Custom Icon"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -1999,6 +2027,45 @@ export default function AdminHomeSettingsPage() {
             </div>
 
           </div>
+        {/* SECTION 13: SEO SETTINGS */}
+          <div className="bg-white border border-slate-100 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-8 md:p-10 relative overflow-hidden space-y-6 animate-in fade-in">
+            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0067D9] to-[#00C6F7]"></div>
+            
+            <h2 className="text-lg font-bold text-[#020B1C] flex items-center gap-2 pb-2 border-b border-slate-100">
+              <Globe className="text-[#0067D9]" size={20} /> Page SEO Settings (Home)
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block">SEO Title</label>
+                <input 
+                  type="text" 
+                  value={formData.seoTitle || ""}
+                  onChange={(e) => setFormData({...formData, seoTitle: e.target.value})}
+                  className="w-full h-11 px-4 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-semibold text-[#020B1C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00C6F7]/50 focus:border-[#00C6F7]"
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block">SEO Keywords</label>
+                <input 
+                  type="text" 
+                  value={formData.seoKeywords || ""}
+                  onChange={(e) => setFormData({...formData, seoKeywords: e.target.value})}
+                  className="w-full h-11 px-4 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-semibold text-[#020B1C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00C6F7]/50 focus:border-[#00C6F7]"
+                />
+              </div>
+              <div className="space-y-2 md:col-span-2">
+                <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block">SEO Description</label>
+                <textarea 
+                  rows={3}
+                  value={formData.seoDescription || ""}
+                  onChange={(e) => setFormData({...formData, seoDescription: e.target.value})}
+                  className="w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-semibold text-[#020B1C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00C6F7]/50 focus:border-[#00C6F7]"
+                />
+              </div>
+            </div>
+          </div>
+
         {/* Save Bar */}
         <div className="flex items-center justify-end gap-3 pt-4">
           <Button 

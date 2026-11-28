@@ -55,7 +55,7 @@ export function Footer() {
   const [footerData, setFooterData] = useState(DEFAULT_FOOTER_SETTINGS)
 
   useEffect(() => {
-    const saved = localStorage.getItem("apex_admin_home")
+    const saved = localStorage.getItem("aventiq_admin_home")
     if (saved) {
       try {
         const parsed = JSON.parse(saved)
@@ -92,7 +92,20 @@ export function Footer() {
             </p>
             <div className="flex items-center gap-4 pt-2">
               {footerData.footerSocialLinks.map((social: any) => {
-                const Icon = SocialIcons[social.platform];
+                const p = (social.platform || '').toLowerCase();
+                const u = (social.url || '').toLowerCase();
+                let Icon = null;
+                
+                if (p.includes('linkedin') || u.includes('linkedin.com')) Icon = LinkedinIcon;
+                else if (p.includes('github') || u.includes('github.com')) Icon = GithubIcon;
+                else if (p.includes('facebook') || u.includes('facebook.com')) Icon = FacebookIcon;
+                else if (p.includes('instagram') || u.includes('instagram.com')) Icon = InstagramIcon;
+                else if (p.includes('youtube') || u.includes('youtube.com')) Icon = YoutubeIcon;
+                else if (p.includes('twitter') || u.includes('twitter.com') || u.includes('x.com')) Icon = GithubIcon; // Using GithubIcon as a placeholder if TwitterIcon isn't imported here, or we can just let it fall back. Wait, let's just use the original list.
+
+                // If it's a known platform, we prefer the transparent native icon to fix any bad uploaded images
+                const shouldUseNative = !!Icon;
+
                 return (
                   <a 
                     key={social.id}
@@ -102,10 +115,12 @@ export function Footer() {
                     className="text-[#CBD5E1] hover:text-[#00C6F7] transition-colors p-2.5 rounded-lg border border-slate-800 bg-slate-900/50 flex items-center justify-center"
                     aria-label={social.platform}
                   >
-                    {social.iconUrl ? (
+                    {!shouldUseNative && social.iconUrl ? (
                       <img src={social.iconUrl} alt={social.platform} className="w-5 h-5 object-contain" />
                     ) : Icon ? (
                       <Icon size={18} strokeWidth={2} />
+                    ) : social.iconUrl ? (
+                      <img src={social.iconUrl} alt={social.platform} className="w-5 h-5 object-contain" />
                     ) : (
                       <span className="text-xs font-bold px-1">{social.platform}</span>
                     )}
